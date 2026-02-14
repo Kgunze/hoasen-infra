@@ -1,0 +1,17 @@
+# Staging compose — use env vars for credentials. No production config.
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: hoasen_staging_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hoasen}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-hoasen_staging}
+    volumes:
+      - postgres_staging_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_staging_data:
